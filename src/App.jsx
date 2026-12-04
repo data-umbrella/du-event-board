@@ -126,6 +126,20 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+        main
+    if (typeof window.gtag !== "undefined") {
+      window.gtag("event", "page_view", {
+        page_path: `/?page=${currentPage}`,
+        page_title:
+          currentPage === "events"
+            ? "Events"
+            : currentPage === "about"
+              ? "About"
+              : "Sponsors",
+      });
+    }
+  }, [currentPage]);
+
 
     // 2. Explicitly tell Google Analytics that the page has changed
     if (typeof window !== "undefined" && typeof window.gtag === "function") {
@@ -142,6 +156,7 @@ export default function App() {
       });
     }
   }, [currentPage, selectedEvent]);
+       main
 
   // Compute dynamic title for Helmet
   const dynamicTitle = useMemo(() => {
