@@ -52,7 +52,21 @@ export default function SearchableSelect({
           }}
           onKeyDown={(e) => {
             if (e.key === "Enter") {
-              onChange(inputValue);
+              const typedValue = inputValue.trim().toLowerCase();
+              const matchingOption = options.find(
+                (option) => option.toLowerCase() === typedValue,
+              );
+
+              if (matchingOption !== undefined) {
+                setInputValue(matchingOption);
+                onChange(matchingOption);
+              } else if (!typedValue && clearable) {
+                setInputValue("");
+                onChange("");
+              } else {
+                setInputValue(value || "");
+              }
+
               setIsOpen(false);
             }
           }}
