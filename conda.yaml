@@ -14,7 +14,7 @@ dependencies:
       - bandit
       - vulture
       - types-PyYAML
-      - douki
+      - douki==0.13.0
       - requests
       - pytest
       - pytest-mock

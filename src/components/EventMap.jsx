@@ -12,6 +12,7 @@ import { Calendar, ExternalLink, Locate } from "lucide-react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { createCustomMarkerIcon } from "../utils/mapIcon";
+import { isUnmodifiedPrimaryClick } from "../utils/linkClick";
 
 // Fix for default marker icons in React Leaflet
 delete L.Icon.Default.prototype._getIconUrl;
@@ -279,6 +280,7 @@ export default function EventMap({ events, onSelectEvent, theme }) {
                         <a
                           href={`?page=event-details&eventId=${event.id}`}
                           onClick={(e) => {
+                            if (!isUnmodifiedPrimaryClick(e)) return;
                             e.preventDefault();
                             onSelectEvent(event.id);
                           }}

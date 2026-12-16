@@ -1,4 +1,9 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import {
+  render,
+  screen,
+  fireEvent,
+  createEvent,
+} from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import EventCard from "../EventCard";
 
@@ -94,6 +99,34 @@ describe("EventCard Component", () => {
     const titleLink = screen.getByText("Test Meetup");
     fireEvent.click(titleLink);
     expect(handleSelect).toHaveBeenCalledWith("123");
+  });
+
+  describe.each(["grid", "list"])("%s title link", (viewMode) => {
+    it.each([
+      ["Command-click", { metaKey: true }],
+      ["Ctrl-click", { ctrlKey: true }],
+      ["Shift-click", { shiftKey: true }],
+      ["Alt-click", { altKey: true }],
+    ])("leaves %s to the browser", (_label, options) => {
+      const handleSelect = vi.fn();
+      render(
+        <EventCard
+          event={mockEvent}
+          viewMode={viewMode}
+          onSelectEvent={handleSelect}
+        />,
+      );
+      const link = screen.getByRole("link", { name: mockEvent.title });
+      expect(link).toHaveAttribute("href", "?page=event-details&eventId=123");
+      // JSDOM does not implement navigation to another tab.
+      link.target = "_blank";
+      const click = createEvent.click(link, options);
+
+      fireEvent(link, click);
+
+      expect(click.defaultPrevented).toBe(false);
+      expect(handleSelect).not.toHaveBeenCalled();
+    });
   });
 
   it("renders gracefully when tags and paid_or_free are missing", () => {

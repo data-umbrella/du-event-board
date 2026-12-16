@@ -1,10 +1,17 @@
 import { getEventStatus } from "../utils/eventHelpers";
+import { isUnmodifiedPrimaryClick } from "../utils/linkClick";
 
 export default function EventCard({
   event,
   viewMode = "grid",
   onSelectEvent,
 }) {
+  const handleTitleClick = (e) => {
+    if (!isUnmodifiedPrimaryClick(e)) return;
+    e.preventDefault();
+    onSelectEvent(event.id);
+  };
+
   const status = getEventStatus(event.date);
   const formatDate = (dateStr) => {
     if (!dateStr) return "";
@@ -57,10 +64,7 @@ export default function EventCard({
         <div className="event-list-row__title-wrap">
           <a
             href={`?page=event-details&eventId=${event.id}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onSelectEvent(event.id);
-            }}
+            onClick={handleTitleClick}
             className="event-list-row__title"
           >
             {event.title}
@@ -99,10 +103,7 @@ export default function EventCard({
       <h2 className="event-card__title">
         <a
           href={`?page=event-details&eventId=${event.id}`}
-          onClick={(e) => {
-            e.preventDefault();
-            onSelectEvent(event.id);
-          }}
+          onClick={handleTitleClick}
           className="event-card__title-link"
           style={{ color: "inherit", textDecoration: "none" }}
         >
