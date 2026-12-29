@@ -381,5 +381,9 @@ def test_main_yaml_ending_without_newline(mock_geocode, mock_exit, monkeypatch):
 def test_script_execution():
     env = os.environ.copy()
     env["ISSUE_BODY"] = ""
-    result = subprocess.run(["python3", "scripts/add_event.py"], env=env, capture_output=True)
+    result = subprocess.run(
+        [sys.executable, "scripts/add_event.py"], env=env, capture_output=True
+    )
     assert result.returncode == 1
+    error = b"Error: ISSUE_BODY environment variable is empty or not set."
+    assert error in result.stderr
